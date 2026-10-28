@@ -1,5 +1,14 @@
 # AGENTS.md
 
+## 0. Project Quick Facts (verified)
+- GDC(가칭 '그돈씨') — 절제 소비 기록 토이 앱. 규약: `기획서.md`, 설계: `docs/설계서.md`, 작업 분해: `docs/구현계획.md`. 충돌 시 설계서가 우선.
+- 순수 로직은 로컬 패키지 `Packages/GDCParser` 로: 파서(16케이스 규격)·진행 계산·프리필. 테스트가 단일 진실원.
+- **패키지 테스트는 CLT에선 실패한다** — XCTest가 여기 없어서 DEVELOPER_DIR 지정 필수:
+  `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages/GDCParser`
+- 파서 실험은 `parser/<방법>` 브랜치 원칙(구현계획 "파서 실험 브랜치 정책") — main은 16케이스 통과본만.
+- git 커밋 ID는 로컬 설정(`user.name dainsleif`, `user.email dainsleif@users.noreply.local`) — 바꾸려면 `git config --local`.
+
+
 ## 1. Mindset & Anti-Reward Hacking
 - **No Performative Work:** If no code change is needed, do nothing and say so. Never invent tasks or refactorings to justify your turn.
 - **Stop on Ambiguity:** Never guess missing requirements or logic. STOP and ask 1–2 concise questions before coding.
