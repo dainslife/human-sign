@@ -6,12 +6,39 @@
 	objectVersion = 90;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000410 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000100000000;
+			remoteInfo = GDC;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000420 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000100000000 /* GDC */;
+			targetProxy = 000000000000000000000410 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin PBXBuildFile section */
 		000000000000000000000330 /* GDCParser in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000320 /* GDCParser */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		000000000000000000000040 /* GDCTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = GDCTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* GDC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GDC.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000140 /* GDCTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GDCTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -29,6 +56,11 @@
 				000000000000000000000330 /* GDCParser in Frameworks */,
 			);
 		};
+		000000000000000130000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -36,6 +68,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000010 /* GDC */,
+				000000000000000000000040 /* GDCTests */,
 				000000000000000000000020 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -44,6 +77,7 @@
 			isa = PBXGroup;
 			children = (
 				000000000000000000000120 /* GDC.app */,
+				000000000000000000000140 /* GDCTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -72,6 +106,27 @@
 			);
 			productType = "com.apple.product-type.application";
 		};
+		000000000000000100000010 /* GDCTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000110000010 /* Build configuration list for PBXNativeTarget "GDCTests" */;
+			buildPhases = (
+				000000000000000120000010 /* Sources */,
+				000000000000000130000010 /* Frameworks */,
+				000000000000000140000010 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000420 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000040 /* GDCTests */,
+			);
+			name = GDCTests;
+			productName = GDCTests;
+			productReference = 000000000000000000000140 /* GDCTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -84,6 +139,10 @@
 				TargetAttributes = {
 					000000000000000100000000 = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					000000000000000100000010 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 000000000000000100000000;
 					};
 				};
 			};
@@ -106,6 +165,7 @@
 			projectRoot = "";
 			targets = (
 				000000000000000100000000 /* GDC */,
+				000000000000000100000010 /* GDCTests */,
 			);
 		};
 /* End PBXProject section */
@@ -116,10 +176,20 @@
 			files = (
 			);
 		};
+		000000000000000140000010 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		000000000000000120000000 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		000000000000000120000010 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
 			);
@@ -141,7 +211,7 @@
 		};
 /* End XCSwiftPackageProductDependency section */
 
-/* Begin XCBuildConfiguration section */
+/* Begin PBXSourcesBuildPhase section */
 		000000000000000011000000 /* Debug configuration for PBXProject "GDC" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -350,6 +420,45 @@
 			};
 			name = Release;
 		};
+		000000000000000111000010 /* Debug configuration for PBXNativeTarget "GDCTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.dainsleif.gdc.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GDC.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GDC";
+			};
+			name = Debug;
+		};
+		000000000000000112000010 /* Release configuration for PBXNativeTarget "GDCTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.dainsleif.gdc.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GDC.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/GDC";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -366,6 +475,14 @@
 			buildConfigurations = (
 				000000000000000111000000 /* Debug configuration for PBXNativeTarget "GDC" */,
 				000000000000000112000000 /* Release configuration for PBXNativeTarget "GDC" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		000000000000000110000010 /* Build configuration list for PBXNativeTarget "GDCTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000111000010 /* Debug configuration for PBXNativeTarget "GDCTests" */,
+				000000000000000112000010 /* Release configuration for PBXNativeTarget "GDCTests" */,
 			);
 			defaultConfigurationName = Release;
 		};
