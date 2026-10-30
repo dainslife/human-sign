@@ -7,7 +7,7 @@
 - 순수 로직은 로컬 패키지 `Packages/GDCParser` 로: 파서(20케이스 규격 — 실사용 확장 기록은 설계서 §3.2)·진행 계산·프리필. 테스트가 단일 진실원.
 - **패키지 테스트는 CLT에선 실패한다** — XCTest가 여기 없어서 DEVELOPER_DIR 지정 필수:
   `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages/GDCParser`
-- 파서 실험은 `parser/<방법>` 브랜치 원칙(구현계획 "파서 실험 브랜치 정책") — main은 16케이스 통과본만.
+- 파서 실험은 `parser/<방법>` 브랜치 원칙(구현계획 "파서 실험 브랜치 정책") — main은 스펙 표 통과본만.
 - git 커밋 ID는 로컬 설정(`user.name dainsleif`, `user.email dainsleif@users.noreply.local`) — 바꾸려면 `git config --local`.
 
 
