@@ -1,7 +1,7 @@
 import XCTest
 @testable import GDCParser
 
-///단일 진실원: docs/설계서.md §3.2 표 (16케이스) — 여기서 재서술하지 않고 그대로 옮긴다.
+///단일 진실원: docs/설계서.md §3.2 표 (20케이스 — 원 16 + 실사용 4, 2026-10-30) — 여기서 재서술하지 않는다.
 final class ParserSpecTests: XCTestCase {
     static let specCases: [(raw: String, item: String?, amount: Int?)] = [
         ("스벅 아아 4500", "스벅 아아", 4500),
@@ -20,9 +20,15 @@ final class ParserSpecTests: XCTestCase {
         ("넷플릭스 연장안함", "넷플릭스", nil),
         ("왁뿌볼", "왁뿌볼", nil),
         ("점심 커피", "점심 커피", nil),
+        // 실사용 추가 (2026-10-30): 항목 내 합법적 숫자 생존 — 금액 범위만 절제
+        ("스페이스 오딧세이 2002 관람 15000원", "스페이스 오딧세이 2002 관람", 15_000),
+        ("150000원 영화표. 51 몽키", "영화표 51 몽키", 150_000),
+        // 실사용 추가: 가치 연어(짜리/어치)는 금액 체계로 흡수 — 항목에 남기지 않는다
+        ("1000원짜리 과자", "과자", 1000),
+        ("맥주 4캔에 만원짜리", "맥주", 10_000),
     ]
 
-    func testSpecTable16Cases() {
+    func testSpecTable20Cases() {
         for c in Self.specCases {
             let r = parse(c.raw)
             XCTAssertEqual(r.amount, c.amount, "amount — \(c.raw)")
